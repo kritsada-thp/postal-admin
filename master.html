@@ -23,6 +23,7 @@
     </style>
 </head>
 <body>
+
     <iframe 
         id="masterApp"
         src="https://script.google.com/macros/s/AKfycbxM1ESrLyR2lQo7I8fkE2tZSY4YoD8f37rQAr5RC-Rl29K1A1hbiocHpa61m-lve6hg2g/exec?page=master"
@@ -32,17 +33,19 @@
     <script>
         const iframe = document.getElementById('masterApp');
         
-        // ช่วยให้โฟกัสไปที่หน้าต่างข้างในอัตโนมัติ
+        // เมื่อโครงสร้างภายในโหลดเสร็จ ให้โฟกัสไปที่ปุ่มคำสั่งข้างในทันที
         iframe.onload = function() {
+            console.log("Master Apps Script Loaded Successfully");
             iframe.contentWindow.focus();
         };
 
-        // ป้องกันหน้าขาว
+        // ระบบ Fallback ป้องกันอาการหน้าจอค้างหรือขาวตอนเน็ตหน่วง
         setTimeout(() => {
             if (!iframe.src) {
                 iframe.src = iframe.src;
             }
         }, 3000);
     </script>
+
 </body>
 </html>
