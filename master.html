@@ -2,13 +2,65 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Master Settings | ปณท.</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    
     <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
-        iframe { width: 100%; height: 100%; border: none; }
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Sarabun', sans-serif; background-color: #f8fafc; }
+        #app-frame { width: 100%; height: 100%; border: none; }
     </style>
 </head>
 <body>
-    <iframe src="https://script.google.com/macros/s/AKfycbxM1ESrLyR2lQo7I8fkE2tZSY4YoD8f37rQAr5RC-Rl29K1A1hbiocHpa61m-lve6hg2g/exec?page=master"></iframe>
+
+    <div id="auth-loader" class="fixed inset-0 bg-slate-50 flex flex-col items-center justify-center z-[200]">
+        <i class="fa-solid fa-shield-halved fa-beat-fade text-red-600 text-5xl mb-4"></i>
+        <p class="text-slate-500 font-bold text-sm tracking-widest">กำลังตรวจสอบสิทธิ์การเข้าถึง...</p>
+    </div>
+
+    <div id="main-content" class="hidden w-full h-full">
+        <iframe id="app-frame" src="https://script.google.com/macros/s/AKfycbxM1ESrLyR2lQo7I8fkE2tZSY4YoD8f37rQAr5RC-Rl29K1A1hbiocHpa61m-lve6hg2g/exec?page=master"></iframe>
+    </div>
+
+    <script>
+        // 3. กำหนดค่าการเชื่อมต่อ Firebase (ชุดเดียวกับ index.html)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDgAOiuaeou3ZH2oeKztFCBqUiPC7QwJIE",
+            authDomain: "election-realtime-database.firebaseapp.com",
+            databaseURL: "https://election-realtime-database-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "election-realtime-database",
+            storageBucket: "election-realtime-database.firebasestorage.app",
+            messagingSenderId: "1085503201760",
+            appId: "1:1085503201760:web:697e54f8d74addb0decb85"
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // สตาร์ทเครื่อง Firebase
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+
+            // 🚨 4. ลอจิกพระเอก: ตรวจจับสถานะการล็อกอิน
+            firebase.auth().onAuthStateChanged((user) => {
+                if (user) {
+                    // ✅ สิทธิ์ผ่าน (มีตั๋วล็อกอิน) -> ปิดหน้าโหลด แล้วแสดง iframe
+                    console.log("เข้าสู่ระบบโดย:", user.email);
+                    document.getElementById('auth-loader').classList.add('hidden');
+                    document.getElementById('main-content').classList.remove('hidden');
+                } else {
+                    // ❌ ไม่มีสิทธิ์ (แอบพิมพ์ลิงก์เข้ามา) -> เตะกลับหน้าแรกทันที
+                    console.warn("การเข้าถึงถูกปฏิเสธ! กำลังส่งกลับหน้าล็อกอิน...");
+                    window.location.replace("index.html");
+                }
+            });
+        });
+    </script>
+
 </body>
 </html>
