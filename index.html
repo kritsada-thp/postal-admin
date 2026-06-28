@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ระบบจัดการใบนำส่งบัตรเลือกตั้ง | ไปรษณีย์ไทย</title>
+    
+    <link rel="manifest" href="manifest.json">
+
     <style>
         /* ปรับให้ลื่นไหลและรองรับการแสดงผลเต็มหน้าจอ */
         body, html { 
@@ -46,5 +49,12 @@
             }
         }, 3000);
     </script>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+
 </body>
 </html>
